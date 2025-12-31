@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Royal New Year 🎉</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<style>
+:root{
+  --gold1:#FFD700;
+  --gold2:#B8860B;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;
+  font-family:'Segoe UI',sans-serif;
+  background:radial-gradient(circle at top,#3a2a00,#000);
+  color:#fff;
+  overflow:hidden;
+}
+.container{
+  min-height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  padding:20px;
+  position:relative;
+  z-index:2;
+}
+.card{
+  width:100%;
+  max-width:420px;
+  background:linear-gradient(180deg,rgba(40,30,0,.85),rgba(0,0,0,.9));
+  border-radius:24px;
+  padding:28px;
+  text-align:center;
+  border:2px solid var(--gold1);
+  box-shadow:0 0 40px var(--gold2);
+  animation:pop .9s ease;
+}
+@keyframes pop{from{transform:scale(.3);opacity:0}to{transform:scale(1)}}
+
+h2{
+  color:var(--gold1);
+  letter-spacing:1px;
+}
+.welcome{
+  font-size:26px;
+  font-weight:800;
+  color:var(--gold1);
+  animation:glow 2s infinite alternate;
+}
+@keyframes glow{
+  from{text-shadow:0 0 10px var(--gold1)}
+  to{text-shadow:0 0 25px var(--gold2)}
+}
+
+.yearBtns button{
+  width:auto;
+  margin:6px;
+  padding:10px 16px;
+}
+
+input,select,button{
+  padding:12px;
+  margin:8px 0;
+  border:none;
+  border-radius:12px;
+  font-size:15px;
+}
+button{
+  background:linear-gradient(135deg,var(--gold1),var(--gold2));
+  color:#000;
+  font-weight:700;
+  cursor:pointer;
+}
+button:hover{opacity:.9}
+
+.photo{
+  width:130px;height:130px;
+  border-radius:50%;
+  border:3px solid var(--gold1);
+  object-fit:cover;
+  margin:12px auto;
+  display:none;
+}
+.wish{display:none;animation:fade 1.5s}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+
+.from{
+  margin-top:16px;
+  color:var(--gold1);
+}
+.signature{
+  width:160px;
+  margin-top:6px;
+}
+canvas{
+  position:fixed;
+  top:0;left:0;
+  z-index:1;
+}
+</style>
+</head>
+
+<body>
+
+<canvas id="fireworks"></canvas>
+
+<div class="container">
+<div class="card">
+
+<h2 class="welcome" id="welcomeText">🏆 Welcome 2026 🏆</h2>
+
+<div class="yearBtns">
+  <button onclick="setYear(2025)">2025</button>
+  <button onclick="setYear(2026)">2026</button>
+  <button onclick="setYear(2027)">2027</button>
+</div>
+
+<div id="formBox">
+<input id="name" placeholder="Enter your name">
+
+<select id="relation">
+<option value="">Select Relation</option>
+<option>Brother</option>
+<option>Sister</option>
+<option>Friend</option>
+<option>Cousin</option>
+<option>Best Friend</option>
+<option>Other</option>
+</select>
+
+<input type="file" accept="image/*" onchange="loadPhoto(event)">
+
+<button onclick="showWish()">Open Royal Wish ✨</button>
+</div>
+
+<div class="wish" id="wishBox">
+<img id="photo" class="photo">
+
+<div id="wishText"></div>
+
+<div class="from">
+✨ Royal Wishes From ✨<br>
+<b>Nitesh Nirmal</b><br>
+<img class="signature"
+src="https://upload.wikimedia.org/wikipedia/commons/thumb/2/2f/Signature.svg/256px-Signature.svg.png">
+</div>
+</div>
+
+</div>
+</div>
+
+<!-- Sounds -->
+<audio id="song" loop>
+<source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-2.mp3">
+</audio>
+<audio id="cracker">
+<source src="https://www.soundjay.com/misc/sounds/firework-1.mp3">
+</audio>
+
+<script>
+let selectedYear = 2026;
+
+function setYear(y){
+  selectedYear = y;
+  document.getElementById("welcomeText").innerText = `🏆 Welcome ${y} 🏆`;
+  startFireworks(); // year change par fireworks
+}
+
+function loadPhoto(e){
+  photo.src = URL.createObjectURL(e.target.files[0]);
+  photo.style.display="block";
+}
+
+function showWish(){
+  if(name.value==""||relation.value==""){
+    alert("Please enter name & relation");
+    return;
+  }
+  formBox.style.display="none";
+  wishBox.style.display="block";
+
+  wishText.innerHTML =
+  `🎉 <b>Happy New Year ${selectedYear}</b> 🎉<br><br>
+   Dear <b>${name.value}</b>,<br>
+   You are my <b>${relation.value}</b> 💖<br>
+   May ${selectedYear} bring you success, health & happiness ✨`;
+
+  song.play();
+  cracker.play();
+  startFireworks();
+}
+</script>
+
+<!-- 🎇 Fireworks with YEAR Focus -->
+<script>
+const canvas=document.getElementById("fireworks");
+const ctx=canvas.getContext("2d");
+canvas.width=innerWidth;
+canvas.height=innerHeight;
+
+let sparks=[];
+function startFireworks(){
+  sparks=[];
+  for(let i=0;i<220;i++){
+    sparks.push({
+      x:canvas.width/2,
+      y:canvas.height/2,
+      dx:(Math.random()-0.5)*8,
+      dy:(Math.random()-0.5)*8,
+      life:80,
+      c:`hsl(${Math.random()*360},100%,60%)`
+    });
+  }
+}
+
+function animate(){
+  ctx.fillStyle="rgba(0,0,0,0.25)";
+  ctx.fillRect(0,0,canvas.width,canvas.height);
+
+  sparks.forEach((p,i)=>{
+    ctx.beginPath();
+    ctx.arc(p.x,p.y,3,0,Math.PI*2);
+    ctx.fillStyle=p.c;
+    ctx.fill();
+    p.x+=p.dx;
+    p.y+=p.dy;
+    p.life--;
+    if(p.life<=0)sparks.splice(i,1);
+  });
+
+  // Year text in fireworks
+  ctx.font="bold 60px Arial";
+  ctx.fillStyle="rgba(255,215,0,0.15)";
+  ctx.textAlign="center";
+  ctx.fillText(selectedYear, canvas.width/2, canvas.height/2);
+
+  requestAnimationFrame(animate);
+}
+animate();
+</script>
+
+</body>
+</html>
